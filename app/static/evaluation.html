@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Model Evaluation — Product Recommender</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+<canvas id="shader-bg" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0.6;"></canvas>
+<div class="pr-page">
+
+  <!-- Top gradient strip -->
+  <div class="pr-gradient-strip pr-gradient-strip--top"></div>
+
+  <!-- Header -->
+  <header class="pr-header">
+    <div class="pr-header__left">
+      <div class="pr-header__page-label">Page 2 — Model Evaluation</div>
+      <div class="pr-header__title">Performance &amp; analysis</div>
+      <div class="pr-header__subtitle">80/20 train-test split | Seed 42 | 2,000 test ratings</div>
+    </div>
+    <div class="pr-header__group">GROUP 5</div>
+  </header>
+
+  <!-- Navigation tabs -->
+  <nav class="pr-nav">
+    <a href="/" class="pr-nav__link">Recommendations</a>
+    <a href="/evaluation" class="pr-nav__link pr-nav__link--active">Model Evaluation</a>
+  </nav>
+
+  <!-- Main content -->
+  <main class="pr-main">
+
+    <!-- Metric cards -->
+    <div class="pr-metrics-row">
+      <div class="pr-metric-card pr-metric-card--rmse">
+        <div class="pr-metric-card__label">RMSE (Ours)</div>
+        <div class="pr-metric-card__value" id="metricRmse">—</div>
+      </div>
+      <div class="pr-metric-card pr-metric-card--baseline">
+        <div class="pr-metric-card__label">RMSE (Baseline)</div>
+        <div class="pr-metric-card__value" id="metricBaseline">—</div>
+      </div>
+      <div class="pr-metric-card pr-metric-card--mae">
+        <div class="pr-metric-card__label">MAE</div>
+        <div class="pr-metric-card__value" id="metricMae">—</div>
+      </div>
+    </div>
+
+    <!-- RMSE comparison bars -->
+    <div class="pr-bar-section">
+      <div class="pr-bar-section__title">RMSE Comparison</div>
+      <div class="pr-bar-row">
+        <span class="pr-bar-row__label" id="baselineLabel">Baseline</span>
+        <div class="pr-bar-row__track">
+          <div class="pr-bar-row__fill pr-bar-row__fill--baseline" id="baselineBar" style="width:0%"></div>
+        </div>
+        <span class="pr-bar-row__value" id="baselineVal">—</span>
+      </div>
+      <div class="pr-bar-row">
+        <span class="pr-bar-row__label" id="modelLabel">Item-based CF</span>
+        <div class="pr-bar-row__track">
+          <div class="pr-bar-row__fill pr-bar-row__fill--model" id="modelBar" style="width:0%"></div>
+        </div>
+        <span class="pr-bar-row__value" id="modelVal">—</span>
+      </div>
+      <div class="pr-bar-note">Nearly identical — sparsity (99.98%) causes fallback to mean prediction</div>
+    </div>
+
+    <!-- Rating distribution -->
+    <div class="pr-dist-section">
+      <div class="pr-dist-section__title">Rating Distribution</div>
+      <div class="pr-dist-chart" id="distChart">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+    <!-- Key dataset metrics -->
+    <div class="pr-kpi-row">
+      <div class="pr-kpi-tile">
+        <div class="pr-kpi-tile__value" id="kpiClean">—</div>
+        <div class="pr-kpi-tile__label">Clean ratings</div>
+      </div>
+      <div class="pr-kpi-tile">
+        <div class="pr-kpi-tile__value" id="kpiUsers">—</div>
+        <div class="pr-kpi-tile__label">Unique users</div>
+      </div>
+      <div class="pr-kpi-tile">
+        <div class="pr-kpi-tile__value" id="kpiProducts">—</div>
+        <div class="pr-kpi-tile__label">Products</div>
+      </div>
+      <div class="pr-kpi-tile">
+        <div class="pr-kpi-tile__value pr-kpi-tile__value--magenta" id="kpiSparsity">—</div>
+        <div class="pr-kpi-tile__label">Sparsity</div>
+      </div>
+    </div>
+
+    <!-- Honest analysis -->
+    <div class="pr-honest-box">
+      <div class="pr-honest-box__title">Honest Analysis</div>
+      <div class="pr-honest-box__text" id="honestText">—</div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="pr-gradient-strip pr-gradient-strip--footer">
+    <span class="pr-footer__text">Data &amp; AI</span>
+    <span class="pr-footer__formula">TBS Education | 07/04/2026</span>
+  </footer>
+
+</div>
+<script src="/static/js/evaluation.js"></script>
+<script src="/static/js/shader.js"></script>
+<script src="/static/js/cursor.js"></script>
+<script>initShaderBackground('shader-bg');</script>
+</body>
+</html>

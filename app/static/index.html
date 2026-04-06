@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Recommendation System</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+<canvas id="shader-bg" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0.6;"></canvas>
+<div class="pr-page">
+
+  <!-- Loading overlay -->
+  <div class="pr-loading-overlay" id="loadingOverlay">
+    <div class="pr-spinner"></div>
+    <div class="pr-loading-overlay__text">Loading recommendation engine…</div>
+  </div>
+
+  <!-- Top gradient strip -->
+  <div class="pr-gradient-strip pr-gradient-strip--top"></div>
+
+  <!-- Header -->
+  <header class="pr-header">
+    <div class="pr-header__left">
+      <div class="pr-header__page-label">Page 1 — Recommendations</div>
+      <div class="pr-header__title">Product recommendation system</div>
+      <div class="pr-header__subtitle">Item-based collaborative filtering</div>
+    </div>
+    <div class="pr-header__group">GROUP 5</div>
+  </header>
+
+  <!-- Navigation tabs -->
+  <nav class="pr-nav">
+    <a href="/" class="pr-nav__link pr-nav__link--active">Recommendations</a>
+    <a href="/evaluation" class="pr-nav__link">Model Evaluation</a>
+  </nav>
+
+  <!-- Main content -->
+  <main class="pr-main pr-main--empty">
+
+    <!-- User selector -->
+    <div class="pr-user-selector">
+      <div class="pr-user-selector__inner">
+        <span class="pr-user-selector__label">Select customer:</span>
+        <div class="pr-combobox" id="userCombobox">
+          <input class="pr-combobox__input" id="userInput" type="text"
+                 placeholder="— select a customer ID —" autocomplete="off" disabled />
+          <div class="pr-combobox__list" id="userDropdown"></div>
+        </div>
+        <span class="pr-user-selector__badge" id="ratingBadge">— products rated</span>
+      </div>
+    </div>
+
+    <!-- Section A: Items rated by user -->
+    <section class="pr-section" id="ratedSection">
+      <div class="pr-section__header">
+        <span class="pr-section__title pr-section__title--gold">Items rated by customer</span>
+        <span class="pr-section__legend">Darker pink = more reliable (higher total ratings) | Lighter pink = fewer ratings</span>
+      </div>
+      <div class="pr-rated-list" id="ratedList">
+        <div class="pr-placeholder">Select a customer to see their rated items</div>
+      </div>
+    </section>
+
+    <!-- Section B: Top 5 recommended -->
+    <section class="pr-section" id="recsSection">
+      <div class="pr-section__header">
+        <span class="pr-section__title pr-section__title--teal">Top 5 recommended for this customer</span>
+        <span class="pr-section__legend">Predicted by item-based CF | Sentiment bar = positive (teal) vs negative (coral) ratio</span>
+      </div>
+      <div class="pr-rec-list" id="recList">
+        <div class="pr-placeholder">Select a customer to see recommendations</div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="pr-gradient-strip pr-gradient-strip--footer">
+    <span class="pr-footer__text">Data &amp; AI</span>
+    <span class="pr-footer__formula">Item-Based CF | sim(X,Y) = X·Y / (‖X‖ × ‖Y‖)</span>
+  </footer>
+
+</div>
+<script src="/static/js/main.js"></script>
+<script src="/static/js/shader.js"></script>
+<script src="/static/js/cursor.js"></script>
+<script>initShaderBackground('shader-bg');</script>
+</body>
+</html>
